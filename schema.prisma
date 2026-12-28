@@ -1,0 +1,291 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// USER ROLES
+enum Role {
+  FARMER
+  TECHNICIAN
+  AGRONOMIST
+  ADMIN
+}
+
+// SENSOR DEVICE MODES
+enum DeviceMode {
+  SIMULATED
+  REAL
+}
+
+enum DeviceStatus {
+  ONLINE
+  OFFLINE
+  UNKNOWN
+}
+
+// ALERT MANAGEMENT
+enum AlertSeverity {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum AlertState {
+  OPEN
+  ACKNOWLEDGED
+  RESOLVED
+}
+
+// IRRIGATION MANAGEMENT
+enum IrrigationTrigger {
+  MANUAL
+  SCHEDULE
+  MOISTURE_THRESHOLD
+}
+
+enum IrrigationState {
+  RUNNING
+  STOPPED
+  FAILED
+}
+
+// CROP SUITABILITY
+enum SuitabilityStatus {
+  SUITABLE
+  CONDITIONALLY_SUITABLE
+  UNSUITABLE
+}
+
+// USER MODEL
+model User {
+  id            String         @id @default(cuid())
+  name          String
+  email         String         @unique
+  passwordHash  String
+  role          Role           @default(FARMER)
+  farmId        String?
+  farm          Farm?          @relation(fields: [farmId], references: [id])
+  notifications Notification[]
+  activityLogs  ActivityLog[]
+  createdAt     DateTime       @default(now())
+}
+
+// FARM MODEL
+model Farm {
+  id        String   @id @default(cuid())
+  name      String
+  users     User[]
+  fields    Field[]
+  createdAt DateTime @default(now())
+}
+
+// FIELD MODEL
+model Field {
+  id                      String                   @id @default(cuid())
+  name                    String
+  hectares                Float
+  soilType                String
+  irrigationMethod        String
+  latitude                Float?
+  longitude               Float?
+  boundaryJson            Json?
+  cropId                  String?
+  crop                    Crop?                    @relation(fields: [cropId], references: [id])
+  farmId                  String
+  farm                    Farm                     @relation(fields: [farmId], references: [id])
+  devices                 SensorDevice[]
+  plantings               Planting[]
+  assessments             SoilAssessment[]
+  irrigationSystem        IrrigationSystem?
+  alerts                  Alert[]
+  nutrientRecommendations NutrientRecommendation[]
+  createdAt               DateTime                 @default(now())
+}
+
+// CROP MODEL
+model Crop {
+  id             String            @id @default(cuid())
+  name           String            @unique
+  scientificName String
+  photoEmoji     String            @default("🌾")
+  varieties      String[]
+  active         Boolean           @default(true)
+  requirements   CropRequirement[]
+  fields         Field[]
+  plantings      Planting[]
+  assessments    SoilAssessment[]
+}
+
+// CROP REQUIREMENTS
+model CropRequirement {
+  id               String   @id @default(cuid())
+  cropId           String
+  crop             Crop     @relation(fields: [cropId], references: [id])
+  growthStage      String   @default("ALL")
+  phMin            Float
+  phMax            Float
+  moistureMinPct   Float
+  moistureMaxPct   Float
+  tempMinC         Float?
+  tempMaxC         Float?
+  ecMaxMsCm        Float?
+  nMinMgKg         Float?
+  pMinMgKg         Float?
+  kMinMgKg         Float?
+  waterNeedMmSeason Float?
+  notes            String?
+}
+
+// PLANTING MODEL
+model Planting {
+  id                String    @id @default(cuid())
+  fieldId           String
+  field             Field     @relation(fields: [fieldId], references: [id])
+  cropId            String
+  crop              Crop      @relation(fields: [cropId], references: [id])
+  variety           String?
+  plantedAt         DateTime
+  expectedHarvestAt DateTime?
+  status            String    @default("ACTIVE")
+}
+
+// SENSOR DEVICE MODEL
+model SensorDevice {
+  id           String             @id @default(cuid())
+  deviceKey    String             @unique
+  secretHash   String
+  mode         DeviceMode         @default(SIMULATED)
+  status       DeviceStatus        @default(UNKNOWN)
+  fieldId      String
+  field        Field              @relation(fields: [fieldId], references: [id])
+  measurements SensorMeasurement[]
+  lastSeenAt   DateTime?
+  createdAt    DateTime           @default(now())
+}
+
+// SENSOR MEASUREMENTS
+model SensorMeasurement {
+  id             String       @id @default(cuid())
+  deviceId       String
+  device         SensorDevice @relation(fields: [deviceId], references: [id])
+  moisturePct    Float?
+  ph             Float?
+  soilTempC      Float?
+  ecMsCm         Float?
+  nMgKg          Float?
+  pMgKg          Float?
+  kMgKg          Float?
+  airTempC       Float?
+  airHumidityPct Float?
+  qualityFlag    String       @default("OK")
+  measuredAt     DateTime     @default(now())
+  receivedAt     DateTime     @default(now())
+
+  @@index([deviceId, measuredAt])
+}
+
+// SOIL ASSESSMENT
+model SoilAssessment {
+  id                  String           @id @default(cuid())
+  fieldId             String
+  field               Field            @relation(fields: [fieldId], references: [id])
+  cropId              String
+  crop                Crop             @relation(fields: [cropId], references: [id])
+  status              SuitabilityStatus
+  scoresJson          Json
+  limitingFactorsJson Json
+  measuredAt          DateTime
+  createdAt           DateTime         @default(now())
+}
+
+// IRRIGATION SYSTEM
+model IrrigationSystem {
+  id                    String               @id @default(cuid())
+  fieldId               String               @unique
+  field                 Field                @relation(fields: [fieldId], references: [id])
+  pumpRelayGpio         Int                  @default(2)
+  maxDurationMin        Int                  @default(60)
+  moistureTriggerPct    Float                @default(35)
+  hardwareControlEnabled Boolean              @default(false)
+  state                 IrrigationState      @default(STOPPED)
+  schedules             IrrigationSchedule[]
+  events                IrrigationEvent[]
+}
+
+// IRRIGATION SCHEDULE
+model IrrigationSchedule {
+  id                      String           @id @default(cuid())
+  systemId                String
+  system                  IrrigationSystem @relation(fields: [systemId], references: [id])
+  startMinutesFromMidnight Int
+  durationMin             Int
+  daysOfWeek              Int[]            @default([1, 2, 3, 4, 5, 6, 7])
+  active                  Boolean          @default(true)
+}
+
+// IRRIGATION EVENTS
+model IrrigationEvent {
+  id                String           @id @default(cuid())
+  systemId          String
+  system            IrrigationSystem @relation(fields: [systemId], references: [id])
+  trigger           IrrigationTrigger
+  state             IrrigationState
+  startedAt         DateTime         @default(now())
+  stoppedAt         DateTime?
+  durationMin       Int?
+  waterUsedM3       Float?
+  initiatedByUserId String?
+  note              String?
+}
+
+// NUTRIENT RECOMMENDATIONS
+model NutrientRecommendation {
+  id        String   @id @default(cuid())
+  fieldId   String
+  field     Field    @relation(fields: [fieldId], references: [id])
+  parameter String
+  status    String
+  action    String
+  createdAt DateTime @default(now())
+}
+
+// ALERT MODEL
+model Alert {
+  id                String         @id @default(cuid())
+  fieldId           String
+  field             Field          @relation(fields: [fieldId], references: [id])
+  type              String
+  severity          AlertSeverity
+  message           String
+  recommendedAction String
+  state             AlertState     @default(OPEN)
+  createdAt         DateTime       @default(now())
+  notifications     Notification[]
+}
+
+// NOTIFICATION MODEL
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  alertId   String?
+  alert     Alert?   @relation(fields: [alertId], references: [id])
+  readAt    DateTime?
+  createdAt DateTime @default(now())
+}
+
+// ACTIVITY LOG
+model ActivityLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id])
+  action    String
+  detail    String?
+  createdAt DateTime @default(now())
+}
