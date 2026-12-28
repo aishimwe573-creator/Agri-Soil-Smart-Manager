@@ -1,0 +1,558 @@
+
+/* AUTHENTICATION PAGES */
+
+.agri-app {
+  min-height: 100vh;
+  width: 100%;
+  background: linear-gradient(
+    135deg,
+    #eaf8fa,
+    #f2fff3,
+    #f5fff1
+  );
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+}
+
+.agri-auth-card {
+  background: #ffffff;
+  width: 100%;
+  max-width: 480px;
+  padding: 35px;
+  border-radius: 25px;
+  box-shadow: 0 8px 35px rgba(20, 83, 51, 0.09);
+}
+
+.agri-brand {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.agri-logo {
+  font-size: 55px;
+}
+
+.agri-brand h1 {
+  color: #145333;
+  font-size: 30px;
+  line-height: 1.15;
+  margin: 10px 0;
+}
+
+.agri-auth-card h2 {
+  text-align: center;
+  color: #183b2a;
+  margin-top: 20px;
+}
+
+.agri-auth-description {
+  text-align: center;
+  color: #718078;
+  font-size: 14px;
+}
+
+.agri-register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin-top: 25px;
+}
+
+.agri-input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #dce6df;
+  border-radius: 10px;
+  background: #ffffff;
+  font-size: 14px;
+  outline: none;
+}
+
+.agri-input:focus {
+  border-color: #07832e;
+  box-shadow: 0 0 0 3px rgba(7, 131, 46, 0.1);
+}
+
+.agri-btn {
+  width: 100%;
+  padding: 15px;
+  background: #07832e;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.agri-btn:hover {
+  background: #056b27;
+}
+
+.agri-form-footer {
+  text-align: center;
+  margin-top: 22px;
+  font-size: 14px;
+}
+
+.agri-form-footer a {
+  color: #07832e;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.agri-form-message {
+  font-size: 13px;
+  color: #145333;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .agri-app {
+    padding: 15px;
+  }
+
+  .agri-auth-card {
+    padding: 25px 18px;
+  }
+
+  .agri-brand h1 {
+    font-size: 26px;
+  }
+}
+
+/* =================================
+   AGRI-SOIL SMART MANAGER
+   MY FIELDS MODULE
+================================= */
+
+.fields-page {
+  width: 100%;
+  max-width: 1600px;
+  margin: auto;
+  padding: 28px;
+  color: #183b2a;
+}
+
+.fields-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.fields-eyebrow {
+  color: #16803c;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.fields-heading h1 {
+  margin: 8px 0;
+  font-size: 30px;
+}
+
+.fields-heading p {
+  color: #718078;
+  margin: 0;
+}
+
+.fields-add-button,
+.fields-save-button {
+  background: #07832e;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 13px 22px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.fields-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.fields-summary-card {
+  background: white;
+  padding: 22px;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.05);
+}
+
+.fields-summary-card > span {
+  font-size: 25px;
+}
+
+.fields-summary-card p {
+  color: #718078;
+  font-size: 14px;
+}
+
+.fields-summary-card h2 {
+  font-size: 27px;
+  color: #16803c;
+  margin: 8px 0 0;
+}
+
+.fields-summary-card small {
+  font-size: 14px;
+}
+
+.fields-form-section {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  margin-bottom: 28px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.05);
+}
+
+.fields-form-heading,
+.fields-list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.fields-form-heading h2,
+.fields-list-heading h2 {
+  margin: 0;
+}
+
+.fields-close-button {
+  background: #edf4ee;
+  color: #183b2a;
+  padding: 9px 13px;
+}
+
+.fields-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.fields-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.fields-form input,
+.fields-form select,
+.fields-toolbar input,
+.fields-toolbar select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dce5dc;
+  border-radius: 8px;
+  background: white;
+  color: #183b2a;
+  font-size: 14px;
+  outline: none;
+}
+
+.fields-form input:focus,
+.fields-form select:focus,
+.fields-toolbar input:focus,
+.fields-toolbar select:focus {
+  border-color: #16803c;
+}
+
+.fields-form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.fields-form-actions button {
+  padding: 12px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.fields-form-actions button:first-child {
+  background: #edf2ed;
+  color: #183b2a;
+}
+
+.fields-toolbar {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.fields-toolbar input {
+  flex: 1;
+}
+
+.fields-toolbar select {
+  max-width: 200px;
+}
+
+.fields-list-heading {
+  margin-bottom: 18px;
+}
+
+.fields-list-heading span {
+  font-size: 13px;
+  color: #718078;
+}
+
+.fields-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.agri-field-card {
+  background: white;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.05);
+  border: 1px solid #edf1ed;
+}
+
+.agri-field-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 17px;
+  border-bottom: 1px solid #edf0ed;
+}
+
+.field-tag {
+  color: #16803c;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.agri-field-top h3 {
+  margin: 7px 0;
+  font-size: 21px;
+}
+
+.agri-field-top p {
+  color: #718078;
+  font-size: 13px;
+  margin: 0;
+}
+
+.field-status {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 7px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.healthy {
+  color: #087b35;
+  background: #e3f6e9;
+}
+
+.warning {
+  color: #a36500;
+  background: #fff1d5;
+}
+
+.pending {
+  color: #536579;
+  background: #edf1f5;
+}
+
+.field-information {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 18px 0;
+}
+
+.field-information div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field-information span {
+  color: #718078;
+  font-size: 12px;
+}
+
+.field-information strong {
+  font-size: 13px;
+}
+
+.field-sensor-readings {
+  background: #f7faf6;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.field-sensor-readings h4 {
+  margin: 0 0 10px;
+}
+
+.field-reading {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #e7eee7;
+  font-size: 13px;
+}
+
+.field-reading:last-child {
+  border-bottom: none;
+}
+
+.field-reading strong {
+  color: #16803c;
+}
+
+.field-data-note {
+  color: #718078;
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 15px 0;
+}
+
+.field-card-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.field-card-actions button {
+  flex: 1;
+  padding: 11px;
+  background: #e9f5eb;
+  color: #087b35;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.field-card-actions .field-delete-button {
+  background: #fff0ef;
+  color: #c0392b;
+}
+
+.fields-empty {
+  background: white;
+  padding: 45px 20px;
+  text-align: center;
+  border-radius: 14px;
+}
+
+.fields-empty span {
+  font-size: 40px;
+}
+
+.fields-empty p {
+  color: #718078;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .fields-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .fields-card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .fields-page {
+    padding: 14px;
+  }
+
+  .fields-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .fields-heading h1 {
+    font-size: 23px;
+  }
+
+  .fields-add-button {
+    width: 100%;
+  }
+
+  .fields-summary {
+    gap: 10px;
+  }
+
+  .fields-summary-card {
+    padding: 15px;
+  }
+
+  .fields-summary-card h2 {
+    font-size: 23px;
+  }
+
+  .fields-form {
+    grid-template-columns: 1fr;
+  }
+
+  .fields-form-section {
+    padding: 17px;
+  }
+
+  .fields-toolbar {
+    flex-direction: column;
+  }
+
+  .fields-toolbar select {
+    max-width: none;
+  }
+
+  .agri-field-card {
+    padding: 16px;
+  }
+
+  .agri-field-top {
+    flex-direction: column;
+  }
+
+  .field-information {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .fields-list-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+.agri-app {
+  min-height: 100vh;
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.18),
+      rgba(255, 255, 255, 0.18)
+    ),
+    url("/images/farm-background.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
